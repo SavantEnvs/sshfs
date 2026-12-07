@@ -1,0 +1,4 @@
+[::1]:/srv
+.
+-o
+port=2222,idmap=user,ssh_command=ssh -v

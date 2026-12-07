@@ -1,0 +1,10 @@
+project: savantenvs/sshfs
+target: sshfs-idmap
+# uid/gid map file (read_id_map, parse_idmap_line)
+cmds:
+  - cmd: /mayhem/sshfs-fuzz idmap @@
+    afl: true
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/sshfs-idmap/testsuite

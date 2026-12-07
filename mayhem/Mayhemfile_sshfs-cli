@@ -1,0 +1,10 @@
+project: savantenvs/sshfs
+target: sshfs-cli
+# sshfs command line (option parsing, mount source / host parsing, workarounds, ssh_command)
+cmds:
+  - cmd: /mayhem/sshfs-fuzz cli @@
+    afl: true
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/sshfs-cli/testsuite

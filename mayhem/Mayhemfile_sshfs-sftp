@@ -1,0 +1,10 @@
+project: savantenvs/sshfs
+target: sshfs-sftp
+# SFTP server reply stream (sftp_read, handshake/extensions, reply parsers, async readdir/read, cache.c)
+cmds:
+  - cmd: /mayhem/sshfs-fuzz sftp @@
+    afl: true
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/sshfs-sftp/testsuite
