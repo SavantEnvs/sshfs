@@ -1,0 +1,4 @@
+user@host:/dir
+.
+-o
+reconnect,ServerAliveInterval=15,workaround=rename,cache=no

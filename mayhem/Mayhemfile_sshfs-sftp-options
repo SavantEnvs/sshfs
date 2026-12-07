@@ -1,0 +1,10 @@
+project: savantenvs/sshfs
+target: sshfs-sftp-options
+# SFTP reply stream with the non-default paths: sync readdir/read, no dir cache, uid detection, symlink transforms, workarounds
+cmds:
+  - cmd: /mayhem/sshfs-fuzz sftp @@ -o sync_readdir,dir_cache=no,no_readahead,idmap=user,follow_symlinks,transform_symlinks,workaround=rename:renamexdev:truncate:fstat:buflimit
+    afl: true
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/sshfs-sftp-options/testsuite
